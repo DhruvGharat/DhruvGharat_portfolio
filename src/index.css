@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  
+  body {
+    background-color: #070B12;
+    color: #F3F4F6;
+  }
+
+  /* Modern minimalist scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #070B12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1F2937;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #00C2A8;
+  }
+}
+
+/* Background Grid Pattern */
+.bg-grid-pattern {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}
+
+.bg-radial-gradient {
+  background: radial-gradient(circle at 50% 0%, rgba(0, 194, 168, 0.12) 0%, rgba(79, 142, 247, 0.05) 35%, transparent 70%);
+}
+
+/* Institutional Glassmorphism Surface */
+.glass-panel {
+  background: rgba(22, 27, 34, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-panel-hover:hover {
+  border-color: rgba(0, 194, 168, 0.35);
+  box-shadow: 0 0 25px -5px rgba(0, 194, 168, 0.15), inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+.glass-badge {
+  background: rgba(0, 194, 168, 0.08);
+  border: 1px solid rgba(0, 194, 168, 0.25);
+  color: #00E5FF;
+}
+
+/* Terminal Glow & Text Effects */
+.glow-teal {
+  text-shadow: 0 0 12px rgba(0, 194, 168, 0.5);
+}
+
+.glow-blue {
+  text-shadow: 0 0 12px rgba(79, 142, 247, 0.5);
+}
+
+.glow-cyan {
+  text-shadow: 0 0 12px rgba(0, 229, 255, 0.5);
+}
+
+/* Typing cursor animation */
+.typing-cursor::after {
+  content: '|';
+  animation: blink 1s step-start infinite;
+  color: #00E5FF;
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Custom Bloomberg scanline overlay (subtle) */
+.scanline-overlay {
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0),
+    rgba(255,255,255,0) 50%,
+    rgba(0, 194, 168, 0.015) 50%,
+    rgba(0, 194, 168, 0.015)
+  );
+  background-size: 100% 4px;
+}
